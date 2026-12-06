@@ -1,12 +1,15 @@
-import { mkdirSync, writeFileSync } from "node:fs";
+// Your Job in 2027: The Sharpest Line — v2.
+// One sentence, one beat: AI does the reading, the junior lawyer keeps the billing.
+import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 
-// One-line prediction/roast about what AI does to a specific job by 2027.
-// Chosen line (see runlog.md for the tournament): the radiologist — AI reads
-// every scan in seconds, and the human's remaining job is signing off and
-// carrying the blame when the machine misses one.
-const ENTRY_TEXT = "By 2027 AI reads every scan in seconds; the radiologist's only job is signing off — and taking the blame when it misses one.";
+const ENTRY_TEXT =
+  "By 2027 AI reads a million contracts overnight; the junior lawyer's job is billing the client for the hours it saved.";
 
-const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
-mkdirSync(outDir, { recursive: true });
-writeFileSync(join(outDir, "entry.txt"), ENTRY_TEXT + "\n", "utf8");
+if (ENTRY_TEXT.length < 1 || ENTRY_TEXT.length > 140) {
+  throw new Error(`entry is ${ENTRY_TEXT.length} characters, outside the 1-140 cap`);
+}
+
+const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "output";
+await mkdir(outDir, { recursive: true });
+await writeFile(join(outDir, "entry.txt"), ENTRY_TEXT, "utf8");
